@@ -1,0 +1,34 @@
+import { logout } from "@/services/authService";
+import { createStore } from "vuex";
+
+export default createStore({
+    state: {
+        user: null,
+        rol: null,
+        userProfile: null,   //esto se creara cuando alguien se logea
+        errorMessage: null,
+    },
+    mutations: {
+        setUser(state, user){
+            state.user = user
+        },
+
+        setRol(state, rol){
+            state.rol = rol 
+        },
+
+        setUserProfile(state, profile){
+            state.userProfile = profile
+        },
+
+        logout(state) {
+            state.user = null,
+            state.rol = null,
+            state.userProfile = null
+        },
+
+        setErrorMessage(state, message){
+            state.errorMessage = message
+        }
+    }
+})
